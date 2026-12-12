@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
     "@jsquash/webp": "^1.5.0",
     "@stickly/shared": "workspace:*",
     "react": "^19.2.4",

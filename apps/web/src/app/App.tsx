@@ -2,6 +2,7 @@ import { useReducer, useState } from 'react';
 import type { MediaItem } from '@stickly/shared';
 import { appReducer, initialState } from './state';
 import { resolvePost, ResolveError } from '../features/resolve/api';
+import { exportAnimatedSticker } from '../features/export/animated';
 import { exportStaticSticker } from '../features/export/static';
 import { shareSticker } from '../features/share';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -138,11 +139,18 @@ export function App() {
         );
         dispatch({ type: 'EXPORT_READY', file });
         showToast(`Sticker ready (${Math.round(file.size / 1024)} KB)`);
+      } else if (state.activeMedia.sourceFile) {
+        const file = await exportAnimatedSticker(
+          state.activeMedia.sourceFile,
+          state.editor,
+          (progress, label) => dispatch({ type: 'EXPORT_PROGRESS', progress, label }),
+        );
+        dispatch({ type: 'EXPORT_READY', file });
+        showToast(`Sticker ready (${Math.round(file.size / 1024)} KB)`);
       } else {
-        // Phase 4 will wire animated ffmpeg.wasm exporter here
         dispatch({
           type: 'EXPORT_ERROR',
-          message: 'Animated export will be enabled in Phase 4.',
+          message: 'Missing source video file for animated export.',
         });
       }
     } catch (err) {

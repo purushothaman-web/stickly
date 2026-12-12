@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { appReducer, initialState } from '../src/app/state';
 import { computeMediaDrawRect } from '../src/features/editor/crop';
+import {
+  buildAnimatedFilterChain,
+  formatPadColor,
+  runAnimatedLadder,
+} from '../src/features/export/animated';
 import { runQualityLadder } from '../src/features/export/static';
 import { messageForErrorCode } from '../src/lib/errors';
 import { parsePostUrl } from '../src/lib/url';
@@ -77,5 +82,33 @@ describe('appReducer', () => {
 
   it('maps error codes to user-friendly copy', () => {
     expect(messageForErrorCode('NO_MEDIA')).toContain('no photo, GIF or video');
+  });
+});
+
+describe('animated exporter helpers', () => {
+  it('formats pad colors and builds filter chains with/without overlay', () => {
+    expect(formatPadColor('transparent')).toBe('0x00000000');
+    expect(formatPadColor('#FF4D8D')).toBe('0xFF4D8DFF');
+
+    const simple = buildAnimatedFilterChain(15, 'transparent', false);
+    expect(simple).toContain('fps=15');
+    expect(simple).toContain('color=0x00000000');
+    expect(simple).not.toContain('overlay=0:0');
+
+    const withText = buildAnimatedFilterChain(12, '#1F1147', true);
+    expect(withText).toContain('[0:v]');
+    expect(withText).toContain('[base][1:v]overlay=0:0');
+  });
+
+  it('runs animated ladder until <= 500 KB and throws SIZE_LIMIT otherwise', async () => {
+    const res = await runAnimatedLadder(async (fps, q) => {
+      return new Uint8Array(fps === 15 ? 600_000 : 300_000);
+    });
+    expect(res.fps).toBe(12);
+    expect(res.quality).toBe(40);
+
+    await expect(
+      runAnimatedLadder(async () => new Uint8Array(600_000)),
+    ).rejects.toThrow('SIZE_LIMIT');
   });
 });
