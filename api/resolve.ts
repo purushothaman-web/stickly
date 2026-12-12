@@ -1,4 +1,4 @@
-import { handleResolve } from '../apps/api/src/handlers/resolve.js';
+import { handleResolve } from './_lib/handlers/resolve.js';
 
 export const runtime = 'nodejs';
 

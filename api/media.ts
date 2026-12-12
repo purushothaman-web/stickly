@@ -1,4 +1,4 @@
-import { handleMedia } from '../apps/api/src/handlers/media.js';
+import { handleMedia } from './_lib/handlers/media.js';
 
 export const runtime = 'nodejs';
 

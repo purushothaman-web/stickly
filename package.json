@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@12.21.0",
   "scripts": {
-    "dev:web": "pnpm --filter @stickly/web dev",
+    "dev:client": "pnpm --filter @stickly/client dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test"
