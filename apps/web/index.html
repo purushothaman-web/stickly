@@ -2,47 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stickly — Preview</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #EFE9FF;
-      color: #1F1147;
-      font: 500 16px/1.5 system-ui, sans-serif;
-      padding: 20px;
-    }
-    .card {
-      background: #fff;
-      border: 3px solid #1F1147;
-      border-radius: 20px;
-      box-shadow: 6px 6px 0 #1F1147;
-      padding: 24px;
-      max-width: 420px;
-      text-align: center;
-    }
-    a {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 12px 20px;
-      background: #FF4D8D;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      border: 3px solid #1F1147;
-      border-radius: 14px;
-      box-shadow: 4px 4px 0 #1F1147;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stickly: turn any X post into a WhatsApp sticker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@500;700&display=swap">
 </head>
 <body>
-  <main class="card">
-    <h1>Stickly (Milestone 0)</h1>
-    <p>Open the Web Share &amp; Safari WebP test page on your phone:</p>
-    <a href="/share-test/">Open Share Test</a>
-  </main>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
