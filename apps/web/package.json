@@ -1,0 +1,15 @@
+{
+  "name": "@stickly/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -l 4173",
+    "build": "node -e \"import('node:fs').then(fs=>{fs.mkdirSync('dist/share-test',{recursive:true});fs.copyFileSync('index.html','dist/index.html');fs.copyFileSync('share-test/index.html','dist/share-test/index.html');})\"",
+    "typecheck": "echo \"No TS sources in web yet (Phase 3)\"",
+    "test": "echo \"No web tests yet (Phase 3)\""
+  },
+  "dependencies": {
+    "@stickly/shared": "workspace:*"
+  }
+}

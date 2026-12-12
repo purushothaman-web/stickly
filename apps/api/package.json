@@ -1,0 +1,14 @@
+{
+  "name": "@stickly/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "test": "echo \"No api tests yet (Phase 2)\""
+  },
+  "dependencies": {
+    "@stickly/shared": "workspace:*"
+  }
+}
