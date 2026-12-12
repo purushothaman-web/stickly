@@ -80,6 +80,10 @@ stickly/
 
 ## Deployment (Vercel)
 
+- **Production:** https://stickly-tawny.vercel.app
+- **Share Test:** https://stickly-tawny.vercel.app/share-test/
+- **Repository:** https://github.com/purushothaman-web/stickly
+
 Configured for single-project deployment via [vercel.json](vercel.json):
 1. Import the repository in Vercel (or run `npx vercel --prod`).
 2. Set `SIGNING_SECRET` in Vercel Project Settings → Environment Variables.

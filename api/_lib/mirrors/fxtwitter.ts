@@ -77,7 +77,7 @@ export function createFxTwitterAdapter(baseUrl = 'https://api.fxtwitter.com'): M
       const res = await fetch(`${cleanBase}/${encodeURIComponent(user)}/status/${encodeURIComponent(id)}`, {
         signal,
         headers: {
-          'User-Agent': 'SticklyResolver/1.0 (+https://github.com/stickly)',
+          'User-Agent': 'SticklyResolver/1.0 (+https://github.com/purushothaman-web/stickly)',
           Accept: 'application/json',
         },
       });
