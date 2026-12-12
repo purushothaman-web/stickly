@@ -10,10 +10,12 @@ import { PickerScreen } from '../screens/PickerScreen';
 import { EditorScreen } from '../screens/EditorScreen';
 import { FallbackScreen } from '../screens/FallbackScreen';
 import { DoneScreen } from '../screens/DoneScreen';
+import { LegalModal } from '../screens/LegalModal';
 
 export function App() {
   const [state, dispatch] = useReducer(appReducer, initialState);
   const [toast, setToast] = useState<string | null>(null);
+  const [legalOpen, setLegalOpen] = useState(false);
 
   function showToast(msg: string) {
     setToast(msg);
@@ -256,7 +258,17 @@ export function App() {
 
       <footer className="wrap">
         <span>Everything is made on your device. Nothing is stored.</span>
+        <button
+          type="button"
+          className="try"
+          style={{ margin: '0 auto' }}
+          onClick={() => setLegalOpen(true)}
+        >
+          Privacy &amp; Terms
+        </button>
       </footer>
+
+      <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
 
       <div className={`toast ${toast ? 'on' : ''}`} role="status">
         {toast}
