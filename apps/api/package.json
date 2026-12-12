@@ -6,9 +6,13 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit",
-    "test": "echo \"No api tests yet (Phase 2)\""
+    "test": "vitest run"
   },
   "dependencies": {
     "@stickly/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "vitest": "^5.1.2"
   }
 }
