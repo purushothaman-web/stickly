@@ -50,11 +50,6 @@ export function LegalModal({ open, onClose }: LegalModalProps) {
           <strong>Terms of use:</strong> You are responsible for the content you convert and
           share. Do not use Stickly for harassment, illegal content, or copyright infringement.
         </p>
-        <p>
-          <strong>Abuse &amp; takedown contact:</strong>{' '}
-          <a href="mailto:abuse@stickly.example">abuse@stickly.example</a> (replace with your
-          live contact email before public launch).
-        </p>
         <button
           ref={closeBtnRef}
           type="button"
