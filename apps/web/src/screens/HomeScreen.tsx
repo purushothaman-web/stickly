@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { parsePostUrl } from '../lib/url';
+import { parsePostUrl } from '@stickly/shared';
 
 interface HomeScreenProps {
   loading: boolean;

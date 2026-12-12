@@ -2,6 +2,7 @@ import { useReducer, useState } from 'react';
 import type { MediaItem } from '@stickly/shared';
 import { appReducer, initialState } from './state';
 import { resolvePost, ResolveError } from '../features/resolve/api';
+import { createSampleStickerBlobUrl } from '../features/editor/sample';
 import { exportAnimatedSticker } from '../features/export/animated';
 import { exportStaticSticker } from '../features/export/static';
 import { shareSticker } from '../features/share';
@@ -76,37 +77,13 @@ export function App() {
   }
 
   function handleTrySample() {
-    // Generate a crisp 512x512 sample PNG in memory so sample works offline
-    const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 512;
-    const ctx = c.getContext('2d');
-    if (ctx) {
-      ctx.fillStyle = '#FFC928';
-      ctx.beginPath();
-      ctx.arc(256, 256, 210, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.lineWidth = 14;
-      ctx.strokeStyle = '#1F1147';
-      ctx.stroke();
-      ctx.fillStyle = '#1F1147';
-      ctx.beginPath();
-      ctx.arc(190, 210, 24, 0, Math.PI * 2);
-      ctx.arc(322, 210, 24, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(256, 270, 96, 0.1 * Math.PI, 0.9 * Math.PI);
-      ctx.fill();
-    }
-    c.toBlob((blob) => {
-      if (!blob) return;
-      const objectUrl = URL.createObjectURL(blob);
+    createSampleStickerBlobUrl((objectUrl) => {
       dispatch({
         type: 'MEDIA_LOADED',
         post: { id: 'sample', author: 'stickly' },
         media: { type: 'photo', objectUrl, width: 512, height: 512 },
       });
-    }, 'image/png');
+    });
   }
 
   function handleUploadFile(file: File) {

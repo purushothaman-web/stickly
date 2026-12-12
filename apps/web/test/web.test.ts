@@ -8,7 +8,7 @@ import {
 } from '../src/features/export/animated';
 import { runQualityLadder } from '../src/features/export/static';
 import { messageForErrorCode } from '../src/lib/errors';
-import { parsePostUrl } from '../src/lib/url';
+import { parsePostUrl } from '@stickly/shared';
 
 describe('web parsePostUrl', () => {
   it('parses valid x/twitter links and rejects others', () => {

@@ -1,7 +1,6 @@
-import type { MediaItem, ResolveResponse } from '@stickly/shared';
+import { parsePostUrl, type MediaItem, type ResolveResponse } from '@stickly/shared';
 import { jsonError } from '../lib/errors.js';
 import { buildSignedMediaPath, checkRateLimit, getClientIp } from '../lib/security.js';
-import { parsePostUrl } from '../lib/url-parser.js';
 import {
   MirrorNotFoundError,
   resolveFromMirrors,
