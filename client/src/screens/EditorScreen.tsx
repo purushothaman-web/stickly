@@ -28,6 +28,7 @@ interface EditorScreenProps {
   errorMessage: string | null;
   onUpdateEditor: (patch: Partial<EditorSettings>) => void;
   onExport: (sourceEl: HTMLImageElement | HTMLVideoElement | null) => void;
+  onDownload: () => void;
   onShare: () => void;
   onReset: () => void;
 }
@@ -43,6 +44,7 @@ export function EditorScreen({
   errorMessage,
   onUpdateEditor,
   onExport,
+  onDownload,
   onShare,
   onReset,
 }: EditorScreenProps) {
@@ -317,9 +319,18 @@ export function EditorScreen({
               {exporting ? exportStageLabel : 'Build sticker'}
             </button>
           ) : (
-            <button type="button" className="btn lime big" onClick={onShare}>
-              Send on WhatsApp ({currentKb} KB)
-            </button>
+            <>
+              <button type="button" className="btn lime big" onClick={onDownload}>
+                Download sticker.webp ({currentKb} KB)
+              </button>
+              <button type="button" className="btn secondary" onClick={onShare}>
+                Share via phone
+              </button>
+              <p className="hint" style={{ marginTop: 0 }}>
+                To add as a WhatsApp sticker, import the downloaded <code>.webp</code> with{' '}
+                <strong>Personal Stickers for WhatsApp</strong> or <strong>Sticker.ly</strong>.
+              </p>
+            </>
           )}
 
           <button type="button" className="btn secondary" onClick={onReset}>

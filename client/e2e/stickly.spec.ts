@@ -15,12 +15,12 @@ test('paste invalid link shows error, sample sticker exports <= 100 KB and opens
   await page.getByLabel('Text on sticker').fill('HEY');
   await page.getByRole('button', { name: 'Build sticker' }).click();
 
-  const sendBtn = page.getByRole('button', { name: /Send on WhatsApp/i });
-  await expect(sendBtn).toBeVisible();
-  await sendBtn.click();
+  const downloadBtn = page.getByRole('button', { name: /Download sticker\.webp/i });
+  await expect(downloadBtn).toBeVisible();
 
-  // Desktop/headless Chromium cannot share files -> shows Fallback download screen
-  await expect(page.getByRole('button', { name: 'Download sticker.webp' })).toBeVisible();
+  // Desktop/headless Chromium cannot share files -> Share via phone opens Fallback screen
+  await page.getByRole('button', { name: 'Share via phone' }).click();
+  await expect(page.getByRole('heading', { name: /Save your sticker/i })).toBeVisible();
 });
 
 test('mocked /api/resolve and /api/media flow', async ({ page }) => {

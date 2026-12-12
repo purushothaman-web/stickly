@@ -5,7 +5,7 @@ import { resolvePost, ResolveError } from '../features/resolve/api';
 import { createSampleStickerBlobUrl } from '../features/editor/sample';
 import { exportAnimatedSticker } from '../features/export/animated';
 import { exportStaticSticker } from '../features/export/static';
-import { shareSticker } from '../features/share';
+import { downloadSticker, shareSticker } from '../features/share';
 import { HomeScreen } from '../screens/HomeScreen';
 import { PickerScreen } from '../screens/PickerScreen';
 import { EditorScreen } from '../screens/EditorScreen';
@@ -222,6 +222,11 @@ export function App() {
             errorMessage={state.errorMessage}
             onUpdateEditor={(patch) => dispatch({ type: 'UPDATE_EDITOR', patch })}
             onExport={handleExport}
+            onDownload={() => {
+              if (!state.exportedFile) return;
+              downloadSticker(state.exportedFile);
+              showToast('Downloaded sticker.webp');
+            }}
             onShare={handleShare}
             onReset={() => dispatch({ type: 'RESET' })}
           />
